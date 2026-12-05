@@ -11,7 +11,10 @@ _current_lang: str = os.environ.get("GARDENER_LANG", DEFAULT_LANGUAGE).lower()
 if _current_lang not in SUPPORTED_LANGUAGES:
     _current_lang = DEFAULT_LANGUAGE
 _translations: Dict[str, Dict[str, str]] = {}
-_translations_file: Path = Path(__file__).parent / "locales" / "translations.json"
+# A wheel installs the catalog in a Gardener-specific data package.
+_translations_file = Path(__file__).with_name("gardener_locales") / "translations.json"
+if not _translations_file.is_file():
+    _translations_file = Path(__file__).with_name("locales") / "translations.json"
 _BUILTIN_TRANSLATIONS: Dict[str, Dict[str, str]] = {
     "help.title": {
         "de": "Gardener -- LLM-natives Betriebssystem",
