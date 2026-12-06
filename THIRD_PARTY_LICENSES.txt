@@ -3,7 +3,7 @@
 Project: Gardener OS (gardener-os / gardener)
 Audited: 2026-09-30 against Level 1 SBOM and runtime invariants.
 License: MIT License (see LICENSE and NOTICE)
-Repository: https://github.com/ellmos-ai/gardener
+Repository: https://github.com/open201miles/gardener
 Ecosystem: ellmos-ai (https://github.com/ellmos-ai)
 Umbrella Collective: open-bricks (https://github.com/open-bricks)
 

@@ -1,6 +1,6 @@
 # AGENTS.md — Multi-Agent Governance & Operations for Gardener
 
-> **Modul:** `ellmos-ai/gardener`  
+> **Modul:** `open201miles/gardener`  
 > **Kanonischer Quellpfad:** `C:\_Local_DEV\repos\gardener`  
 > **Spiegel / Referenz (je Host):** `%USERPROFILE%\OneDrive\.TOPICS\.AI\.MODULES\.MEMORY\gardener`
 > **Zentrales Log- & Registrierungsverfahren (je Host):** `%USERPROFILE%\OneDrive\.SYNC\workstation\antigravity-automations-reference\`

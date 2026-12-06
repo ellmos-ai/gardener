@@ -6,20 +6,20 @@
 
 # gardener — Gepflegte Memory für agentische Systeme
 
-[![CI](https://github.com/ellmos-ai/gardener/actions/workflows/ci.yml/badge.svg)](https://github.com/ellmos-ai/gardener/actions/workflows/ci.yml)
-[![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg)](https://github.com/ellmos-ai/gardener)
+[![CI](https://github.com/open201miles/gardener/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/gardener/actions/workflows/ci.yml)
+[![Version: 0.4.2](https://img.shields.io/badge/version-0.4.2-blue.svg)](https://github.com/open201miles/gardener)
 [![Code-Stil: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Python 3.10-3.13](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
-[![Plattformen](https://img.shields.io/badge/plattformen-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/ellmos-ai/gardener)
+[![Plattformen](https://img.shields.io/badge/plattformen-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/open201miles/gardener)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
 [![Attribution: NOTICE](https://img.shields.io/badge/Attribution-NOTICE-blue.svg)](NOTICE)
-[![Verifiziert: 2026-11-02](https://img.shields.io/badge/verified-2026--11--02-blue.svg)](https://github.com/ellmos-ai/gardener)
-[![Tests: 233 bestanden](https://img.shields.io/badge/tests-233%20passed-brightgreen.svg)](https://github.com/ellmos-ai/gardener)
+[![Verifiziert: 2026-11-02](https://img.shields.io/badge/verified-2026--11--02-blue.svg)](https://github.com/open201miles/gardener)
+[![Tests: 233 bestanden](https://img.shields.io/badge/tests-233%20passed-brightgreen.svg)](https://github.com/open201miles/gardener)
 [![Level 1 SBOM: Plain-Text geprüft](https://img.shields.io/badge/Level_1_SBOM-Plain_Text_Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.txt)
 [![Ausführung: RunAsInvoker](https://img.shields.io/badge/execution-RunAsInvoker-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Datenschutz: Local-First](https://img.shields.io/badge/datenschutz-Local--First%20%7C%20Zero--Egress-brightgreen.svg)](SECURITY.md)
 [![Sicherheitsrichtlinie](https://img.shields.io/badge/sicherheit-48h%20SLA-blue.svg)](SECURITY.md)
-[![LLM OS](https://img.shields.io/badge/LLM--OS-SQLite%20Substrate-blueviolet.svg)](https://github.com/ellmos-ai/gardener)
+[![LLM OS](https://img.shields.io/badge/LLM--OS-SQLite%20Substrate-blueviolet.svg)](https://github.com/open201miles/gardener)
 [![Teil von ellmos-ai](https://img.shields.io/badge/ecosystem-ellmos--ai-informational.svg)](https://github.com/ellmos-ai)
 [![open-bricks](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-orange.svg)](llms.txt)
@@ -174,10 +174,10 @@ Benutzer-Sync-Ordner (Cloud-fähig, anpassbar mit GARDENER_HOME):
 
 ### Suchphrasen & Auffindbarkeit
 
-Verwende die kanonische Kennung `ellmos-ai/gardener`, um das Repository gezielt aufzufinden. Der Kurzbegriff `gardener` kollidiert mit Gartenbau-Websites, botanischen Projekten und Sesamstraße-Suchergebnissen.
+Verwende die kanonische Kennung `open201miles/gardener`, um das Repository gezielt aufzufinden. Der Kurzbegriff `gardener` kollidiert mit Gartenbau-Websites, botanischen Projekten und Sesamstraße-Suchergebnissen.
 
 ```text
-ellmos-ai/gardener
+open201miles/gardener
 sqlite llm operating system
 local-first agent memory substrate
 offline fts5 agent knowledge base
@@ -192,7 +192,7 @@ unprivileged agent tool workspace
 <a id="sec-04"></a><a id="4-vergleichsmatrix-vs-alternativen"></a><a id="4-comparative-matrix-vs-alternatives"></a><a id="comparative-matrix"></a>
 ## 4. Vergleichsmatrix vs. Alternativen
 
-| Dimension | Invariante | Gardener OS (`ellmos-ai/gardener`) | MemGPT / Letta | LangChain / LlamaIndex | ChromaDB / Pinecone | Standard-Dateisystem + Grep |
+| Dimension | Invariante | Gardener OS (`open201miles/gardener`) | MemGPT / Letta | LangChain / LlamaIndex | ChromaDB / Pinecone | Standard-Dateisystem + Grep |
 |---|---|---|---|---|---|---|
 | **1. Offline & Zero-Egress** | `INV-LOCAL-01` | **Ja (100% Lokales SQLite)** | Benötigt Server-Dienst / API | Cloud-API-Wrapper typisch | Vektor-API / Telemetrie | Ja (Lokale Festplatte) |
 | **2. Unprivilegierte Sicherheit** | `INV-RUNAS-02` | **Ja (`RunAsInvoker` User-Modus)** | Container / Root-Dienst | Prozessabhängig | Prozessabhängig | Nutzerabhängig |
@@ -387,7 +387,7 @@ Gardener erfordert Python ab Version 3.10 und keinerlei externe Zusatzpakete:
 
 ```bash
 # Repository klonen
-git clone https://github.com/ellmos-ai/gardener.git
+git clone https://github.com/open201miles/gardener.git
 cd gardener
 
 # Systemwissen und Standard-Quellen einpflegen
@@ -616,16 +616,16 @@ Gardener ist integraler Bestandteil der Ökosysteme **ellmos-ai** und **open-bri
 | Repository | Schwerpunkt / Beschreibung | Kategorie |
 |---|---|---|
 | [ellmos-core](https://github.com/ellmos-ai/ellmos-core) | Modularer Agenten-Ausführungskern & Prompt-Evidenz-Engine | Kern-Framework |
-| [clutch](https://github.com/ellmos-ai/clutch) | Universeller Multi-Provider LLM-CLI-Client (Anthropic, Gemini, OpenAI, Ollama) | CLI & Routing |
+| [clutch](https://github.com/open201miles/clutch) | Universeller Multi-Provider LLM-CLI-Client (Anthropic, Gemini, OpenAI, Ollama) | CLI & Routing |
 | [BACH](https://github.com/ellmos-ai/bach) | Dateizentriertes textbasiertes OS für LLMs (Dateisystem-Substrat) | OS-Architektur |
-| [USMC](https://github.com/ellmos-ai/usmc) | Universal Shared Memory Core für Multi-Agenten-Zustandspersistenz | Gedächtnis-Substrat |
+| [USMC](https://github.com/open201miles/usmc) | Universal Shared Memory Core für Multi-Agenten-Zustandspersistenz | Gedächtnis-Substrat |
 | [Rinnsal](https://github.com/ellmos-ai/rinnsal) | Leichtgewichtige ereignisgesteuerte Agenten-Infrastruktur | Agenten-Runtime |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Zentraler MCP-Tool-Koordinator, Profilverwaltung & dynamisches Routing | MCP-Gateway |
-| [ellmos-filecommander-mcp](https://github.com/ellmos-ai/ellmos-filecommander-mcp) | Lokale Dateioperationen, sicherer Papierkorb & zweisprachiger MCP-Server | MCP-Server |
-| [ellmos-codecommander-mcp](https://github.com/ellmos-ai/ellmos-codecommander-mcp) | AST-Analyse, Code-Transformation & Refactoring-MCP-Server | MCP-Server |
-| [ellmos-clatcher-mcp](https://github.com/ellmos-ai/ellmos-clatcher-mcp) | Strukturierter Zwischenspeicher, Validierungs- & Cache-MCP-Server | MCP-Server |
-| [n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) | Lokale Workflow-Verwaltung und Inspektions-MCP-Server | MCP-Server |
-| [skills](https://github.com/ellmos-ai/skills) | Kuratierter Multi-Agenten-Skills-Katalog | Skills-Bibliothek |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | Zentraler MCP-Tool-Koordinator, Profilverwaltung & dynamisches Routing | MCP-Gateway |
+| [ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp) | Lokale Dateioperationen, sicherer Papierkorb & zweisprachiger MCP-Server | MCP-Server |
+| [ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp) | AST-Analyse, Code-Transformation & Refactoring-MCP-Server | MCP-Server |
+| [ellmos-clatcher-mcp](https://github.com/open201miles/clatcher-mcp) | Strukturierter Zwischenspeicher, Validierungs- & Cache-MCP-Server | MCP-Server |
+| [n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) | Lokale Workflow-Verwaltung und Inspektions-MCP-Server | MCP-Server |
+| [skills](https://github.com/open201miles/skills) | Kuratierter Multi-Agenten-Skills-Katalog | Skills-Bibliothek |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | Entwickler-Arbeitsbereich-Orchestrierung | Entwickler-Tools |
 | [open-bricks](https://github.com/open-bricks) | Dachorganisation für modulare Open-Source-Bausteine | Ökosystem-Dach |
 

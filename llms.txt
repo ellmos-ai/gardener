@@ -1,7 +1,7 @@
 # Gardener - Curated Memory for Agentic Systems
 
 Last-checked: 2026-11-02
-Canonical repository: https://github.com/ellmos-ai/gardener
+Canonical repository: https://github.com/open201miles/gardener
 
 > Gardener is curated memory for agentic systems: it tames wild systems, knows what belongs to the garden, and makes it searchable. Everything -- knowledge, tools, memories, tasks -- lives in a single searchable SQLite database, exposed through four primitive operations (find, get, put, run). A minimalist counterpart to file-centric agent systems like BACH.
 
@@ -25,7 +25,7 @@ Testing: run `python -m unittest discover -s tests -v` or `pytest`. CI uses a mu
 ## Preferred Search Phrases
 
 ```text
-ellmos-ai/gardener
+open201miles/gardener
 ellmos gardener LLM operating system
 Gardener database-based OS for LLMs
 SQLite FTS5 memory substrate for LLM agents
@@ -41,27 +41,27 @@ Gardener is not a plant database, gardening app, botanical software, Sesame Stre
 
 ## Documentation Structure (18-Point Quick Navigation)
 
-- [README](https://github.com/ellmos-ai/gardener/blob/master/README.md): 18-point comprehensive English specification & quick navigation
-- [README_de](https://github.com/ellmos-ai/gardener/blob/master/README_de.md): 18-point comprehensive German specification & quick navigation
-- [NOTICE](https://github.com/ellmos-ai/gardener/blob/master/NOTICE): Canonical root open-source attribution notice
-- [SECURITY](https://github.com/ellmos-ai/gardener/blob/master/SECURITY.md): Security policy, privacy invariants, and 48h SLA reporting
-- [THIRD_PARTY_LICENSES](https://github.com/ellmos-ai/gardener/blob/master/THIRD_PARTY_LICENSES.md): Full software inventory, SPDX identifiers, RunAsInvoker guarantee, and invariant matrix
-- [THIRD_PARTY_LICENSES_TXT](https://github.com/ellmos-ai/gardener/blob/master/THIRD_PARTY_LICENSES.txt): Canonical plain-text companion Level 1 SBOM with 10 runtime invariants and full license texts
-- [CHANGELOG](https://github.com/ellmos-ai/gardener/blob/master/CHANGELOG.md): Version history, release notes, and hygiene audits
-- [MARKETING-LOG](https://github.com/ellmos-ai/gardener/blob/master/MARKETING-LOG.txt): Discoverability audits, target personas, and technical hygiene
-- [KONZEPT.md](https://github.com/ellmos-ai/gardener/blob/master/KONZEPT.md): Architectural concept & design rationale (German)
-- [LICENSE](https://github.com/ellmos-ai/gardener/blob/master/LICENSE): Permissive MIT license text
+- [README](https://github.com/open201miles/gardener/blob/master/README.md): 18-point comprehensive English specification & quick navigation
+- [README_de](https://github.com/open201miles/gardener/blob/master/README_de.md): 18-point comprehensive German specification & quick navigation
+- [NOTICE](https://github.com/open201miles/gardener/blob/master/NOTICE): Canonical root open-source attribution notice
+- [SECURITY](https://github.com/open201miles/gardener/blob/master/SECURITY.md): Security policy, privacy invariants, and 48h SLA reporting
+- [THIRD_PARTY_LICENSES](https://github.com/open201miles/gardener/blob/master/THIRD_PARTY_LICENSES.md): Full software inventory, SPDX identifiers, RunAsInvoker guarantee, and invariant matrix
+- [THIRD_PARTY_LICENSES_TXT](https://github.com/open201miles/gardener/blob/master/THIRD_PARTY_LICENSES.txt): Canonical plain-text companion Level 1 SBOM with 10 runtime invariants and full license texts
+- [CHANGELOG](https://github.com/open201miles/gardener/blob/master/CHANGELOG.md): Version history, release notes, and hygiene audits
+- [MARKETING-LOG](https://github.com/open201miles/gardener/blob/master/MARKETING-LOG.txt): Discoverability audits, target personas, and technical hygiene
+- [KONZEPT.md](https://github.com/open201miles/gardener/blob/master/KONZEPT.md): Architectural concept & design rationale (German)
+- [LICENSE](https://github.com/open201miles/gardener/blob/master/LICENSE): Permissive MIT license text
 
 ## Related Projects & Ecosystem
 
 - [BACH](https://github.com/ellmos-ai/bach): File-centric text-based OS for LLMs (the filesystem counterpart)
-- [USMC](https://github.com/ellmos-ai/usmc): Cross-agent shared memory primitive
+- [USMC](https://github.com/open201miles/usmc): Cross-agent shared memory primitive
 - [Rinnsal](https://github.com/ellmos-ai/rinnsal): Lightweight structured event-driven agent infrastructure
 - [open-bricks](https://github.com/open-bricks): Umbrella organization for modular open-source building blocks
 
 ## Community & Issue Tracker
 
-- [GitHub Issues](https://github.com/ellmos-ai/gardener/issues): Bug reports and feature requests
+- [GitHub Issues](https://github.com/open201miles/gardener/issues): Bug reports and feature requests
 
 ## Local integration test receipt (2026-11-04)
 
