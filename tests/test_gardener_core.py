@@ -42,6 +42,99 @@ class GardenerTempCase(unittest.TestCase):
                 time.sleep(0.1)
 
 
+class TestSupersessions(GardenerTempCase):
+    def setUp(self):
+        super().setUp()
+        self.register = Path(self.temp.name) / "supersessions.json"
+        self.entry = {
+            "id": "S-0001", "match": ["old term", "C++"],
+            "replaced_by": "new rule", "since": "2026-12-06", "source": "policy",
+        }
+
+    def load_register(self, entries=None):
+        self.register.write_text(json.dumps({
+            "schema": "gardener.supersessions.v1",
+            "entries": [self.entry] if entries is None else entries,
+        }), encoding="utf-8")
+        return self.gardener.Gardener(supersessions=self.register)
+
+    def put_dated(self, name, content, updated, **kwargs):
+        self.af.put(name, content=content, target="user", **kwargs)
+        with self.af.connection("user") as conn:
+            conn.execute("UPDATE everything SET created = ?, updated = ? WHERE name = ?",
+                         (updated, updated, name))
+            conn.commit()
+
+    def test_find_and_recall_annotate_and_order_before_limit(self):
+        self.put_dated("old", "OLD TERM " + "topic " * 20, "2026-01-01",
+                       type="memory", meta={"weight": 0.9})
+        self.put_dated("new", "topic old term " + "filler " * 100, "2026-12-06",
+                       type="memory", meta={"weight": 0.2})
+        self.put_dated("unrelated", "topic older terminology", "2026-01-01",
+                       type="memory", meta={"weight": 0.3})
+        baseline = self.af.find("topic")
+        self.assertEqual(baseline[0]["name"], "old")
+        self.assertTrue(all("updated" in hit and "superseded" not in hit for hit in baseline))
+
+        af = self.load_register()
+        hits = af.find("topic")
+        self.assertEqual(hits[-1]["name"], "old")
+        self.assertEqual(hits[-1]["superseded"], {
+            k: self.entry[k] for k in ("id", "replaced_by", "since", "source")
+        })
+        self.assertTrue(all("superseded" not in hit for hit in hits[:-1]))
+        self.assertNotEqual(af.find("topic", limit=1)[0]["name"], "old")
+        recalled = af.recall("topic", limit=1)
+        self.assertEqual(recalled[0]["name"], "unrelated")
+        self.assertNotIn("superseded", recalled[0])
+
+    def test_pinned_precedence_and_observed_listing(self):
+        self.put_dated("observed/test/old term", "needle ***", "2026-01-01",
+                       type="observed", pinned=True)
+        self.put_dated("observed/test/new", "needle *** old term", "2026-12-07",
+                       type="observed")
+        af = self.load_register()
+        for hits in (af.find("needle"), af.find("***"), af.find("", source="test"),
+                     af.recall("needle", include_observed=True),
+                     af.recall("***", include_observed=True)):
+            self.assertEqual([hit["name"] for hit in hits],
+                             ["observed/test/old term", "observed/test/new"])
+            self.assertIn("superseded", hits[0])
+            self.assertNotIn("superseded", hits[1])
+            self.assertTrue(all(hit["updated"] for hit in hits))
+
+    def test_date_fallback_and_word_boundaries(self):
+        af = self.load_register()
+        hits = [
+            {"name": "OLD TERM", "created": "2026-01-01", "updated": ""},
+            {"content": "old terminology", "created": "2026-01-01"},
+            {"content": "old term"},
+            {"content": "C++", "updated": "2026-01-01T10:00:00"},
+        ]
+        af._annotate_hits(hits)
+        self.assertEqual(hits[0]["updated"], "2026-01-01")
+        self.assertIn("superseded", hits[0])
+        self.assertNotIn("superseded", hits[1])
+        self.assertIsNone(hits[2]["updated"])
+        self.assertNotIn("superseded", hits[2])
+        self.assertIn("superseded", hits[3])
+
+    def test_register_validation_and_environment(self):
+        for invalid in (
+            {**self.entry, "match": []},
+            {**self.entry, "since": "2026-02-30"},
+            {**self.entry, "source": ""},
+        ):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "S-0001"):
+                self.load_register([invalid])
+        self.load_register()
+        with patch.dict(os.environ, {"GARDENER_SUPERSESSIONS": str(self.register)}):
+            self.assertEqual(len(self.gardener.Gardener().supersessions), 1)
+        self.register.write_text('{"schema":"unknown","entries":[]}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "schema"):
+            self.gardener.Gardener(supersessions=self.register)
+
+
 class TestGardenerCore(GardenerTempCase):
     def test_leading_plus_does_not_survive_as_mandatory_or_fallback_term(self):
         self.af.put("fixture-alpha", content="synthalpha", type="knowledge")
