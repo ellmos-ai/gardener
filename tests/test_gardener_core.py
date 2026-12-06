@@ -125,9 +125,8 @@ class TestSupersessions(GardenerTempCase):
             {**self.entry, "since": "2026-02-30"},
             {**self.entry, "source": ""},
         ):
-            with self.subTest(invalid=invalid):
-                with self.assertRaisesRegex(ValueError, "S-0001"):
-                    self.load_register([invalid])
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "S-0001"):
+                self.load_register([invalid])
         self.load_register()
         with patch.dict(os.environ, {"GARDENER_SUPERSESSIONS": str(self.register)}):
             self.assertEqual(len(self.gardener.Gardener().supersessions), 1)
