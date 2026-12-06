@@ -480,6 +480,28 @@ af.recall("concurrency")                  # Searches and boosts relevance weight
 af.consolidate()                          # Sleep phase: Decays weak memos, prunes noise
 ```
 
+### Superseded search results
+
+`find()` and `recall()` expose each hit's `updated` timestamp (falling back to
+`created`, or `null` if neither is available). Optionally set
+`GARDENER_SUPERSESSIONS` to a JSON file, or pass its path as
+`Gardener(supersessions=path)`. The constructor argument takes precedence:
+
+```json
+{"schema": "gardener.supersessions.v1", "entries": [
+  {"id": "S-0001", "match": ["old term"], "replaced_by": "current rule",
+   "since": "2026-12-06", "source": "policy document"}
+]}
+```
+
+Entries require non-empty strings, a non-empty list of match terms, and an ISO
+calendar date. A case-insensitive whole-word match in a hit's name or content
+is annotated as `superseded` only when its date is earlier than `since`.
+Undated hits are not annotated; when several entries match, the first is used.
+The register is read at construction and never modified. Within each pinned
+group, annotated hits sort last; existing relevance or weight ordering is
+otherwise preserved. No database entries are changed by the annotation.
+
 ### Unified Task Lifecycle
 
 Tasks are rows of type `task` in the `everything` table. A single query `find("taxes")` discovers relevant knowledge, files, and tasks simultaneously:

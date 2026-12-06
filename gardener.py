@@ -25,7 +25,7 @@ import subprocess
 import sys
 import time
 from contextlib import contextmanager, suppress
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Tuple, Union
 
@@ -171,7 +171,10 @@ class Gardener:
         re.IGNORECASE,
     )
 
-    def __init__(self, home: Optional[Path] = None, data_dir: Optional[Path] = None):
+    def __init__(self, home: Optional[Path] = None, data_dir: Optional[Path] = None,
+                 *, supersessions: Optional[Path] = None):
+        register = supersessions if supersessions is not None else os.environ.get("GARDENER_SUPERSESSIONS")
+        self.supersessions = self._load_supersessions(register) if register else []
         self.home = Path(home) if home else DEFAULT_HOME
         self.data_dir = Path(data_dir) if data_dir else LOCAL_DATA_DIR
         self.blob_dir = self.data_dir / "blobs"
@@ -194,6 +197,51 @@ class Gardener:
 
         self._init_db(self.system_db_path)
         self._init_db(self.user_db_path)
+
+    @staticmethod
+    def _load_supersessions(path) -> List[Tuple]:
+        with open(path, encoding="utf-8") as f:
+            register = json.load(f)
+        if not isinstance(register, dict) or register.get("schema") != "gardener.supersessions.v1":
+            raise ValueError("Invalid supersession register schema")
+        entries = register.get("entries")
+        if not isinstance(entries, list):
+            raise ValueError("Invalid supersession register entries: expected a list")
+        result = []
+        for index, entry in enumerate(entries):
+            label = entry.get("id", index) if isinstance(entry, dict) else index
+            if (not isinstance(entry, dict)
+                    or any(not isinstance(entry.get(k), str) or not entry[k].strip()
+                           for k in ("id", "replaced_by", "since", "source"))
+                    or not isinstance(entry.get("match"), list)
+                    or not entry["match"]
+                    or any(not isinstance(term, str) or not term.strip() for term in entry["match"])):
+                raise ValueError(f"Invalid supersession entry {label!r}")
+            try:
+                since = date.fromisoformat(entry["since"])
+                if since.isoformat() != entry["since"]:
+                    raise ValueError
+            except ValueError as exc:
+                raise ValueError(f"Invalid since date in supersession entry {label!r}") from exc
+            patterns = [re.compile(r"(?<!\w)" + re.escape(term) + r"(?!\w)", re.IGNORECASE)
+                        for term in entry["match"]]
+            result.append((entry, since, patterns))
+        return result
+
+    def _annotate_hits(self, results: List[Dict]) -> None:
+        for hit in results:
+            hit["updated"] = hit.get("updated") or hit.get("created") or None
+            try:
+                hit_date = date.fromisoformat(hit["updated"][:10])
+            except (TypeError, ValueError):
+                continue
+            for entry, since, patterns in self.supersessions:
+                if hit_date < since and any(
+                    pattern.search(hit.get(field) or "")
+                    for pattern in patterns for field in ("name", "content")
+                ):
+                    hit["superseded"] = {k: entry[k] for k in ("id", "replaced_by", "since", "source")}
+                    break
 
     # ------------------------------------------------------------------
     # DB Setup & Lifecycle
@@ -959,6 +1007,7 @@ class Gardener:
         if in_limit is not None and (limit is None or limit == 20):
             limit = in_limit
         query = cleaned_query
+        query_limit = -1 if self.supersessions else limit
 
         results = []
         # Nur-Quelle-Auflistung: leere Query UND gesetzte Quelle. Ohne Quelle
@@ -967,12 +1016,12 @@ class Gardener:
         source_only = (not query or not query.strip()) and bool(self._normalize_sources(source))
         with self.connection("user") as conn:
             if source_only:
-                results = self._source_listing(conn, source, type=type, limit=limit,
+                results = self._source_listing(conn, source, type=type, limit=query_limit,
                                                pinned=pinned)
             elif not query or not query.strip():
                 # Reiner Filter-Lauf ohne Suchbegriff (z. B. find("type:task")): Direkt über LIKE
                 try:
-                    results = self._like_query(conn, "", type=type, limit=limit,
+                    results = self._like_query(conn, "", type=type, limit=query_limit,
                                                source=source, pinned=pinned)
                 except Exception:
                     results = []
@@ -984,7 +1033,7 @@ class Gardener:
                 safe_op_query = self._build_fts_safe_operator_query(query)
                 if safe_op_query:
                     try:
-                        results = self._fts_query(conn, safe_op_query, type=type, limit=limit,
+                        results = self._fts_query(conn, safe_op_query, type=type, limit=query_limit,
                                                   with_snippets=with_snippets,
                                                   source=source, pinned=pinned)
                     except Exception:
@@ -995,7 +1044,7 @@ class Gardener:
                     # SQLite FTS5 unterstützt keine unären NOT-Abfragen ohne positiven Term.
                     # Direkt über LIKE-Suche ausführen, die NOT LIKE sauber anwendet.
                     try:
-                        results = self._like_query(conn, query, type=type, limit=limit,
+                        results = self._like_query(conn, query, type=type, limit=query_limit,
                                                    source=source, pinned=pinned)
                     except Exception:
                         results = []
@@ -1004,7 +1053,7 @@ class Gardener:
                     #     Erlaubt FTS-Spezialsyntax wie NEAR(...) oder unberührte Standard-FTS-Matches.
                     if not results:
                         try:
-                            results = self._fts_query(conn, query, type=type, limit=limit,
+                            results = self._fts_query(conn, query, type=type, limit=query_limit,
                                                       with_snippets=with_snippets,
                                                       source=source, pinned=pinned)
                         except Exception:
@@ -1017,7 +1066,7 @@ class Gardener:
                         and_query = self._build_fts_and_query(query)
                         if and_query and and_query != query:
                             try:
-                                results = self._fts_query(conn, and_query, type=type, limit=limit,
+                                results = self._fts_query(conn, and_query, type=type, limit=query_limit,
                                                           with_snippets=with_snippets,
                                                           source=source, pinned=pinned)
                             except Exception:
@@ -1028,7 +1077,7 @@ class Gardener:
                         or_query = self._build_fts_or_query(query)
                         if or_query:
                             try:
-                                results = self._fts_query(conn, or_query, type=type, limit=limit,
+                                results = self._fts_query(conn, or_query, type=type, limit=query_limit,
                                                           with_snippets=with_snippets,
                                                           source=source, pinned=pinned)
                             except Exception:
@@ -1037,7 +1086,7 @@ class Gardener:
                     # 3. Fallback auf LIKE-Suche, falls FTS (auch AND/OR) fehlschlug oder 0 Treffer ergab
                     if not results:
                         try:
-                            results = self._like_query(conn, query, type=type, limit=limit,
+                            results = self._like_query(conn, query, type=type, limit=query_limit,
                                                        source=source, pinned=pinned)
                         except Exception:
                             results = []
@@ -1055,9 +1104,11 @@ class Gardener:
         # Nach Relevanz sortieren: pinned zuerst, dann FTS-Rank (bm25,
         # kleiner = relevanter); LIKE-Fallback-Treffer (ohne Rank) werden
         # untereinander neueste zuerst sortiert.
-        results.sort(key=lambda x: x.get("updated", ""), reverse=True)
+        self._annotate_hits(results)
+        results.sort(key=lambda x: x.get("updated") or "", reverse=True)
         results.sort(key=lambda x: (
             -x.get("pinned", 0),
+            bool(x.get("superseded")),
             x.get("rank", 0.0)
         ))
         for r in results:
@@ -1647,6 +1698,7 @@ class Gardener:
             return []
 
         results = []
+        query_limit = -1 if self.supersessions else limit
         target_types = (
             ("memory", "lesson", "session", "observed")
             if include_observed
@@ -1665,7 +1717,7 @@ class Gardener:
 
             # 1. Exakte / Standard-FTS5-Suche
             try:
-                rows = conn.execute(sql_fts, [query, *target_types, limit]).fetchall()
+                rows = conn.execute(sql_fts, [query, *target_types, query_limit]).fetchall()
                 for row in rows:
                     results.append(self._row_to_dict(row))
             except Exception:
@@ -1676,7 +1728,7 @@ class Gardener:
                 safe_op_query = self._build_fts_safe_operator_query(query)
                 if safe_op_query and safe_op_query != query:
                     try:
-                        rows = conn.execute(sql_fts, [safe_op_query, *target_types, limit]).fetchall()
+                        rows = conn.execute(sql_fts, [safe_op_query, *target_types, query_limit]).fetchall()
                         for row in rows:
                             results.append(self._row_to_dict(row))
                     except Exception:
@@ -1687,7 +1739,7 @@ class Gardener:
                 and_query = self._build_fts_and_query(query)
                 if and_query and and_query != query:
                     try:
-                        rows = conn.execute(sql_fts, [and_query, *target_types, limit]).fetchall()
+                        rows = conn.execute(sql_fts, [and_query, *target_types, query_limit]).fetchall()
                         for row in rows:
                             results.append(self._row_to_dict(row))
                     except Exception:
@@ -1698,7 +1750,7 @@ class Gardener:
                 or_query = self._build_fts_or_query(query)
                 if or_query:
                     try:
-                        rows = conn.execute(sql_fts, [or_query, *target_types, limit]).fetchall()
+                        rows = conn.execute(sql_fts, [or_query, *target_types, query_limit]).fetchall()
                         for row in rows:
                             results.append(self._row_to_dict(row))
                     except Exception:
@@ -1715,7 +1767,7 @@ class Gardener:
                         LIMIT ?
                     """
                     like = f"%{query}%"
-                    rows = conn.execute(sql_like, [like, like, like, *target_types, limit]).fetchall()
+                    rows = conn.execute(sql_like, [like, like, like, *target_types, query_limit]).fetchall()
                     for row in rows:
                         results.append(self._row_to_dict(row))
                 except Exception:
@@ -1736,7 +1788,7 @@ class Gardener:
                         LIMIT ?
                     """
                     params.extend(target_types)
-                    params.append(limit)
+                    params.append(query_limit)
                     try:
                         rows = conn.execute(sql_tokens, params).fetchall()
                         for row in rows:
@@ -1756,6 +1808,9 @@ class Gardener:
 
             # Nach Gewicht sortieren (höchstes Gewicht zuerst)
             results.sort(key=lambda x: x.get("meta", {}).get("weight", 0.5), reverse=True)
+            self._annotate_hits(results)
+            if self.supersessions:
+                results.sort(key=lambda x: (-x.get("pinned", 0), bool(x.get("superseded"))))
             final_results = results[:limit]
 
             # Boost: Gewicht erhöhen bei tatsächlichem Abruf (nur für Gedächtnis-Typen)
