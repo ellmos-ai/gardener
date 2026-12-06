@@ -9,7 +9,7 @@
 
 ### Security Architecture & Principles
 
-**Gardener OS** (`ellmos-ai/gardener`) is designed as a local-first, database-centric operating system for LLM memory with strict privacy, secret masking, and isolation boundaries:
+**Gardener OS** (`open201miles/gardener`) is designed as a local-first, database-centric operating system for LLM memory with strict privacy, secret masking, and isolation boundaries:
 
 1. **Local-First & Zero-Egress Memory Substrate**:
    - Gardener runs exclusively on local SQLite databases (`~/.gardener/user.db`, `~/.gardener/system.db`).
@@ -39,7 +39,7 @@
 If you discover a security issue or vulnerability in Gardener OS:
 
 1. **Do not create a public GitHub issue.**
-2. Report via **GitHub Private Vulnerability Reporting** at [github.com/ellmos-ai/gardener/security/advisories](https://github.com/ellmos-ai/gardener/security/advisories).
+2. Report via **GitHub Private Vulnerability Reporting** at [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories).
 3. Or email the maintainers directly:
    - `security@ellmos.ai`
    - `security@open-bricks.org`
@@ -55,7 +55,7 @@ If you discover a security issue or vulnerability in Gardener OS:
 
 ### Sicherheitsarchitektur & Schutzprinzipien
 
-**Gardener OS** (`ellmos-ai/gardener`) ist als lokales, datenbankzentriertes Betriebssystem für LLM-Gedächtnis mit klaren Datenschutz-, Maskierungs- und Isolationsgrenzen aufgebaut:
+**Gardener OS** (`open201miles/gardener`) ist als lokales, datenbankzentriertes Betriebssystem für LLM-Gedächtnis mit klaren Datenschutz-, Maskierungs- und Isolationsgrenzen aufgebaut:
 
 1. **Local-First- & Zero-Egress-Gedächtnissubstrat**:
    - Gardener arbeitet ausschließlich auf lokalen SQLite-Datenbanken (`~/.gardener/user.db`, `~/.gardener/system.db`).
@@ -85,7 +85,7 @@ If you discover a security issue or vulnerability in Gardener OS:
 Wenn Sie eine Sicherheitslücke oder ein Datenschutzproblem in Gardener OS entdecken:
 
 1. **Erstellen Sie bitte kein öffentliches GitHub-Issue.**
-2. Nutzen Sie das **GitHub Private Vulnerability Reporting** unter [github.com/ellmos-ai/gardener/security/advisories](https://github.com/ellmos-ai/gardener/security/advisories).
+2. Nutzen Sie das **GitHub Private Vulnerability Reporting** unter [github.com/open201miles/gardener/security/advisories](https://github.com/open201miles/gardener/security/advisories).
 3. Oder schreiben Sie direkt an die Maintainer:
    - `security@ellmos.ai`
    - `security@open-bricks.org`

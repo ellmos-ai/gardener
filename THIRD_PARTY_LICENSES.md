@@ -6,7 +6,7 @@
 - **Attribution:** [NOTICE](NOTICE)
 - **Plain-Text Companion:** [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)
 - **Audit Date:** 2026-09-30
-- **Repository:** [ellmos-ai/gardener](https://github.com/ellmos-ai/gardener)
+- **Repository:** [open201miles/gardener](https://github.com/open201miles/gardener)
 - **Organization:** [ellmos-ai](https://github.com/ellmos-ai)
 - **Umbrella Collective:** [open-bricks](https://github.com/open-bricks)
 

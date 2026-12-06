@@ -103,8 +103,8 @@ class TestMetadataParity(unittest.TestCase):
     def test_llms_txt_consistency(self):
         self.assertIn("Last-checked: 2026-11-02", self.llms_txt)
         self.assertIn("233 passing tests", self.llms_txt)
-        self.assertIn("https://github.com/ellmos-ai/gardener", self.llms_txt)
-        self.assertIn("ellmos-ai/gardener", self.llms_txt)
+        self.assertIn("https://github.com/open201miles/gardener", self.llms_txt)
+        self.assertIn("open201miles/gardener", self.llms_txt)
         self.assertIn("NOTICE", self.llms_txt)
         self.assertIn("SECURITY.md", self.llms_txt)
         self.assertIn("MARKETING-LOG", self.llms_txt)
@@ -294,7 +294,7 @@ class TestMetadataParity(unittest.TestCase):
         self.assertIn("Zero-Egress", self.security)
         self.assertIn("Local-First", self.security)
         self.assertIn("Non-Elevation", self.security)
-        self.assertIn("https://github.com/ellmos-ai/gardener/security/advisories", self.security)
+        self.assertIn("https://github.com/open201miles/gardener/security/advisories", self.security)
 
     def test_pyproject_pep621_classifiers_and_urls(self):
         self.assertIn("classifiers = [", self.pyproject)
@@ -391,7 +391,7 @@ class TestMetadataParity(unittest.TestCase):
         self.assertIn("2026-10-03", self.marketing_log)
         self.assertIn("Pfad A", self.marketing_log)
         self.assertIn("Pfad B", self.marketing_log)
-        self.assertIn("ellmos-ai/gardener", self.marketing_log)
+        self.assertIn("open201miles/gardener", self.marketing_log)
         self.assertIn("2026-09-08", self.changelog)
         self.assertIn("2026-09-16", self.changelog)
         self.assertIn("2026-09-18", self.changelog)

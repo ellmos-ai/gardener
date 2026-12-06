@@ -1,7 +1,7 @@
-# MARKETING-LOG: Gardener OS (ellmos-ai/gardener)
+# MARKETING-LOG: Gardener OS (open201miles/gardener)
 Date: 2026-09-08
 Operator: Antigravity / Gemini (via GITHUBBOT Pfad B)
-Target Repo: ellmos-ai/gardener
+Target Repo: open201miles/gardener
 Canonical Path: C:\_Local_DEV\repos\gardener
 Version: 0.4.2
 
@@ -12,7 +12,7 @@ Version: 0.4.2
 - Ecosystem: open-bricks (umbrella)
 - Target Audience: Local-first LLM agent developers, SQLite/FTS5 memory researchers, multi-agent framework designers
 - Disambiguation: Distinct from gardening/horticulture websites, Sesame Street characters, and database operating system (DBOS) research papers
-- Canonical Search Query: ellmos-ai/gardener
+- Canonical Search Query: open201miles/gardener
 - Previous State:
   * 139 passing tests (unittest & pytest)
   * Dual SQLite database substrate (gardener.db / user.db) with FTS5 search
@@ -108,7 +108,7 @@ Version: 0.4.2
 2. AI Developer Platforms & Tool Registries:
    - Register in Glama, mcp.so, and ToolRegistry under database-agents and local-first-memory.
 3. Ecosystem Cross-Referencing:
-   - Deepen bi-directional linking between ellmos-ai/bach, ellmos-ai/rinnsal, and ellmos-ai/gardener to showcase file-centric vs database-centric AI architectures.
+   - Deepen bi-directional linking between ellmos-ai/bach, ellmos-ai/rinnsal, and open201miles/gardener to showcase file-centric vs database-centric AI architectures.
 
 ================================================================================
 4. TECHNICAL HYGIENE, CI MATRIX & CONTRACT HARDENING (2026-09-16)
@@ -138,7 +138,7 @@ Version: 0.4.2
 5. PFAD B AUDIT: MARKETING, DISCOVERABILITY & VISUAL ARCHITECTURE (2026-09-18)
 ================================================================================
 - Operator: Antigravity / Gemini (via GITHUBBOT Pfad B Turnus)
-- Repository: ellmos-ai/gardener (C:\_Local_DEV\repos\gardener)
+- Repository: open201miles/gardener (C:\_Local_DEV\repos\gardener)
 - Scope: 18-Point Quick Navigation Parity, 4 Target Personas, 10-Dimension Comparative Matrix,
          SPDX Software Inventory (THIRD_PARTY_LICENSES.md), § 521 BGB Statutory Notice,
          and Comprehensive Contract Test Expansion.
